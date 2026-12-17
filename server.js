@@ -23,7 +23,8 @@ if (!process.env.GEMINI_API_KEY) {
 
 // The assistant knows what the portfolio shows (public/profile.json) plus the
 // extra notes in knowledge.md. Both are loaded at startup: restart after editing.
-const profile = fs.readFileSync(path.join(here, "public", "profile.json"), "utf8");
+const profilePath = path.join(here, "public", "profile.json");
+const profile = fs.existsSync(profilePath) ? fs.readFileSync(profilePath, "utf8") : "{}";
 const knowledge = fs.readFileSync(path.join(here, "knowledge.md"), "utf8");
 
 const SYSTEM_PROMPT = `You are "Hizar's Assistant", a friendly AI assistant on the personal website of Hizar Hayat.

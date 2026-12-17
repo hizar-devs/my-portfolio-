@@ -1,2 +1,7 @@
 node_modules/
 .env
+
+# Original uploads (may contain private data). The site uses the cleaned copies in public/img/
+/*.jpeg
+/*.jpg
+/*.png

@@ -1,5 +1,29 @@
 // Renders the portfolio from profile.json and runs the chat widget.
 
+// ---------- Theme ----------
+const themeToggle = document.getElementById("theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const next = theme === "dark" ? "light" : "dark";
+  themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+  themeToggle.title = `Switch to ${next} theme`;
+  themeColor.content = theme === "dark" ? "#08122f" : "#ffffff";
+}
+applyTheme(document.documentElement.dataset.theme || "light");
+
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", theme); // remember the visitor's choice
+  applyTheme(theme);
+});
+// Follow the system setting until the visitor picks a theme themselves
+systemDark.addEventListener("change", (e) => {
+  if (!localStorage.getItem("theme")) applyTheme(e.matches ? "dark" : "light");
+});
+
 // ---------- Small DOM helpers ----------
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -33,6 +57,29 @@ function iconLink(href, iconName, label) {
   );
 }
 
+// A picture that opens full size in the viewer
+function viewButton(src, alt, caption, className, focus) {
+  const img = el("img", { src, alt, loading: "lazy", decoding: "async" });
+  if (focus) img.style.objectPosition = focus;
+  const btn = el("button", { type: "button", class: ["view", className].filter(Boolean).join(" "), "aria-label": `View larger: ${alt}` }, img);
+  btn.addEventListener("click", () => openViewer(src, alt, caption));
+  return btn;
+}
+
+const viewer = document.getElementById("viewer");
+const viewerImg = document.getElementById("viewer-img");
+const viewerCaption = document.getElementById("viewer-caption");
+function openViewer(src, alt, caption) {
+  viewerImg.src = src;
+  viewerImg.alt = alt;
+  viewerCaption.textContent = caption || "";
+  viewer.showModal();
+}
+document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", (e) => {
+  if (e.target === viewer) viewer.close(); // click outside the picture
+});
+
 // ---------- Portfolio ----------
 function renderProfile(p) {
   document.querySelectorAll("[data-field]").forEach((node) => {
@@ -54,17 +101,41 @@ function renderProfile(p) {
     ...(p.projects || []).map((proj) => {
       const links = [];
       if (proj.live) links.push(iconLink(proj.live, "external", `Open ${proj.name}`));
-      if (proj.repo) links.push(iconLink(proj.repo, "code", `Source code for ${proj.name}`));
+      if (proj.repo) links.push(iconLink(proj.repo, "github", `${proj.name} on GitHub`));
       return el("li", { class: "project" }, [
         el("span", { class: "project-year", text: proj.year }),
         el("div", {}, [
           el("h3", { text: proj.name }),
           el("p", { text: proj.description }),
           el("ul", { class: "stack", "aria-label": "Built with" }, (proj.stack || []).map((s) => el("li", { text: s }))),
+          proj.image ? viewButton(proj.image, `Screenshot of ${proj.name}`, proj.name, "project-shot") : null,
         ]),
         el("div", { class: "project-links" }, links),
       ]);
     })
+  );
+
+  document.getElementById("cert-list").replaceChildren(
+    ...(p.achievements || []).map((a) =>
+      el("li", { class: "cert" }, [
+        a.image ? viewButton(a.image, `${a.title} certificate`, `${a.title}, ${a.issuer}`, "cert-thumb") : el("span"),
+        el("div", {}, [
+          el("h3", { text: a.title }),
+          el("p", { class: "cert-issuer", text: a.issuer }),
+          el("p", { class: "cert-date", text: a.date }),
+          a.detail ? el("p", { class: "cert-detail", text: a.detail }) : null,
+        ]),
+      ])
+    )
+  );
+
+  document.getElementById("gallery").replaceChildren(
+    ...(p.events || []).map((e) =>
+      el("figure", { class: e.wide ? "shot wide" : "shot" }, [
+        viewButton(e.image, e.caption || e.title, e.caption || e.title, null, e.focus),
+        el("figcaption", {}, [el("strong", { text: e.title }), el("span", { text: e.caption && e.caption !== e.title ? ` ${e.caption}` : "" })]),
+      ])
+    )
   );
 
   document.getElementById("skill-groups").replaceChildren(
@@ -99,6 +170,8 @@ function renderProfile(p) {
   hide("about", !(p.about || []).length && !(p.facts || []).length);
   hide("projects", !(p.projects || []).length);
   hide("skills", !(p.skills || []).length);
+  hide("achievements", !(p.achievements || []).length);
+  hide("events", !(p.events || []).length);
   hide("experience", !(p.journey || []).length);
 
   const socials = [];

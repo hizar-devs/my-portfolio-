@@ -8,7 +8,7 @@
   "pronouns": "",
   "photo": "hizar.jpeg",
   "links": {
-    "github": "",
+    "github": "https://github.com/hizar-devs",
     "linkedin": "",
     "resume": ""
   },
@@ -26,10 +26,84 @@
     {
       "name": "Hizar's Assistant",
       "year": "2026",
-      "description": "An AI assistant that answers visitors' questions about me and the Software Excellence Society. It streams answers from Google Gemini and switches models automatically when one is busy.",
+      "description": "An AI assistant that answers visitors' questions about me, the Software Excellence Society and CNCF Peshawar. It streams answers from Google Gemini and switches models automatically when one is busy.",
       "stack": ["Node.js", "Express", "Gemini API", "JavaScript"],
-      "repo": "",
+      "image": "img/project-chatbot.jpg",
+      "repo": "https://github.com/hizar-devs/hizar-chatbot",
       "live": "/chat.html"
+    },
+    {
+      "name": "HostelNet",
+      "year": "2026",
+      "description": "A smart Wi-Fi admin dashboard for hostels. Staff manage students, rooms, Wi-Fi accounts and access points, monitor the network and view reports. Shown here in demo mode with simulated data.",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "SQLite"],
+      "image": "img/project-hostelnet.jpg",
+      "repo": "",
+      "live": ""
+    },
+    {
+      "name": "Portfolio website",
+      "year": "2026",
+      "description": "This site. A blueprint-themed portfolio with light and dark modes, rendered from a single profile file that also feeds the built-in assistant.",
+      "stack": ["HTML", "CSS", "JavaScript", "Node.js"],
+      "repo": "https://github.com/hizar-devs/my-portfolio-",
+      "live": ""
+    }
+  ],
+
+  "achievements": [
+    {
+      "title": "Certificate of Appreciation",
+      "issuer": "CNCF Peshawar",
+      "date": "October 2026",
+      "detail": "For my contribution, dedication and support towards the success of CNCF Peshawar's Hold on to the Future.",
+      "image": "img/cert-cncf-hold-on.jpg"
+    },
+    {
+      "title": "Seminar on the MiT Training Program",
+      "issuer": "Route Trading and Members of Innovative Team (MiT), UET Peshawar",
+      "date": "October 2026",
+      "detail": "Certificate of participation.",
+      "image": "img/cert-mit-uet.jpg"
+    },
+    {
+      "title": "Mobile Application Development (Android)",
+      "issuer": "NAVTTC, Prime Minister's Youth Skills Development Program",
+      "date": "February to May 2026",
+      "detail": "Certificate course completed at the National Center for Big Data and Cloud Computing (PMYSDP Batch III).",
+      "image": "img/cert-navttc-android.jpg"
+    }
+  ],
+
+  "events": [
+    {
+      "title": "Hold on to the Future",
+      "caption": "With the attendees of CNCF Peshawar's Hold on to the Future.",
+      "image": "img/hold-on-to-the-future.jpg",
+      "wide": true
+    },
+    {
+      "title": "DevFest Peshawar",
+      "caption": "Organised by GDG Peshawar.",
+      "image": "img/event-devfest-1.jpg"
+    },
+    {
+      "title": "CNCF Peshawar",
+      "caption": "At a CNCF Peshawar event.",
+      "image": "img/event-cncf.jpg",
+      "focus": "50% 45%"
+    },
+    {
+      "title": "DevFest Peshawar",
+      "caption": "With friends at DevFest Peshawar.",
+      "image": "img/event-devfest-2.jpg",
+      "focus": "50% 70%"
+    },
+    {
+      "title": "ASME",
+      "caption": "At an ASME event.",
+      "image": "img/event-asme.jpg",
+      "focus": "50% 45%"
     }
   ],
 
