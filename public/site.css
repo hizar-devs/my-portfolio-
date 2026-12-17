@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; }
 .topbar nav a { text-decoration: none; color: var(--muted); font-size: 0.97rem; }
 .topbar nav a:hover { color: var(--text); }
 
-.theme-toggle {
+.theme-toggle, .menu-toggle {
   display: grid; place-items: center;
   width: 38px; height: 38px;
   border: 1px solid var(--line);
@@ -108,7 +108,11 @@ button { font: inherit; color: inherit; }
   color: var(--text);
   cursor: pointer;
 }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent-text); }
+.theme-toggle:hover, .menu-toggle:hover { border-color: var(--accent); color: var(--accent-text); }
+.menu-toggle { display: none; }
+.menu-toggle .close { display: none; }
+.menu-toggle[aria-expanded="true"] .open { display: none; }
+.menu-toggle[aria-expanded="true"] .close { display: block; }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
@@ -601,7 +605,27 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .topbar nav { display: none; }
+  .topbar-inner { gap: 10px; }
+  .menu-toggle { display: grid; }
+  .topbar nav {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    padding: 8px var(--gutter) 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px -18px var(--shadow);
+    max-height: calc(100dvh - 64px); overflow-y: auto;
+  }
+  .topbar.is-open nav { display: flex; }
+  .topbar nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--text);
+  }
+  .topbar nav a:last-child { border-bottom: 0; }
+  .topbar nav a:hover { color: var(--accent-text); }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .portrait { order: -1; width: 160px; }
   .portrait img { box-shadow: 6px 6px 0 var(--accent); }
@@ -616,7 +640,8 @@ button { font: inherit; color: inherit; }
   .dim-label { font-size: 0.85rem; padding: 0; }
   .project { grid-template-columns: 1fr; }
   .cert { grid-template-columns: 1fr; }
-  .cert-thumb { max-width: 280px; }
+  .cert-thumb { max-width: none; }
+  .ask-suggestions button { font-size: 0.88rem; text-align: left; }
   .viewer-close { top: 8px; right: 8px; }
   .project-year { padding-top: 0; }
   .timeline::before { left: 5px; }

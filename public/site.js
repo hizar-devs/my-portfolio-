@@ -24,6 +24,35 @@ systemDark.addEventListener("change", (e) => {
   if (!localStorage.getItem("theme")) applyTheme(e.matches ? "dark" : "light");
 });
 
+// ---------- Mobile menu ----------
+const topbar = document.querySelector(".topbar");
+const menuToggle = document.getElementById("menu-toggle");
+const siteNav = document.getElementById("site-nav");
+
+function setMenu(open, { focusButton = false } = {}) {
+  topbar.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (open) siteNav.querySelector("a:not([hidden])")?.focus();
+  else if (focusButton) menuToggle.focus();
+}
+menuToggle.addEventListener("click", () => {
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+siteNav.addEventListener("click", (e) => {
+  if (e.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && topbar.classList.contains("is-open")) setMenu(false, { focusButton: true });
+});
+document.addEventListener("click", (e) => {
+  if (topbar.classList.contains("is-open") && !topbar.contains(e.target)) setMenu(false);
+});
+// Close it if the window grows past the phone layout
+window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => {
+  if (e.matches) setMenu(false);
+});
+
 // ---------- Small DOM helpers ----------
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
