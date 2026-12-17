@@ -1,0 +1,52 @@
+{
+  "name": "Hizar Hayat",
+  "title": "software engineering student",
+  "intro": "I'm a software engineering student who helps run two tech communities: the Software Excellence Society, as vice president, and CNCF Peshawar, as part of its management team.",
+  "location": "",
+  "email": "hizar8242@gmail.com",
+  "phone": "0325 0958242",
+  "pronouns": "",
+  "photo": "hizar.jpeg",
+  "links": {
+    "github": "",
+    "linkedin": "",
+    "resume": ""
+  },
+
+  "about": [
+    "Alongside my software engineering degree, I spend much of my time on developer communities.",
+    "I'm vice president of the Software Excellence Society, and since September 2026 I've been on the management team of CNCF Peshawar, the local community of the Cloud Native Computing Foundation."
+  ],
+  "facts": [
+    { "icon": "users", "text": "Vice President, Software Excellence Society" },
+    { "icon": "cloud", "text": "Management team, CNCF Peshawar" }
+  ],
+
+  "projects": [
+    {
+      "name": "Hizar's Assistant",
+      "year": "2026",
+      "description": "An AI assistant that answers visitors' questions about me and the Software Excellence Society. It streams answers from Google Gemini and switches models automatically when one is busy.",
+      "stack": ["Node.js", "Express", "Gemini API", "JavaScript"],
+      "repo": "",
+      "live": "/chat.html"
+    }
+  ],
+
+  "skills": [],
+
+  "journey": [
+    {
+      "date": "Current",
+      "title": "Vice President",
+      "place": "Software Excellence Society",
+      "detail": ""
+    },
+    {
+      "date": "Sep 2026 to now",
+      "title": "Management team member",
+      "place": "CNCF Peshawar",
+      "detail": ""
+    }
+  ]
+}
