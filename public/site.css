@@ -437,6 +437,9 @@ button { font: inherit; color: inherit; }
 .footer a { color: #ffffff; }
 
 /* ---------- Chat widget ---------- */
+.no-chat [data-open-chat], .no-chat .chat-launcher, .no-chat .chat-panel,
+.no-chat .ask, .no-chat .ask-suggestions { display: none !important; }
+
 .chat-launcher {
   position: fixed; right: 24px; bottom: 24px; z-index: 40;
   display: inline-flex; align-items: center; gap: 10px;

@@ -16,6 +16,8 @@
       var saved = localStorage.getItem("theme");
       var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = dark ? "dark" : "light";
+      // No chat server on GitHub Pages: hide the chat before the page draws
+      if (location.hostname.endsWith("github.io")) document.documentElement.classList.add("no-chat");
     })();
   </script>
   <link rel="stylesheet" href="site.css" />

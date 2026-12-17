@@ -57,3 +57,16 @@ public/
 
 The API key stays on the server and is never sent to the browser. Don't commit
 `.env`; it is already listed in `.gitignore`.
+
+## GitHub Pages
+
+Every push to `main` publishes `public/` to
+https://hizar-devs.github.io/my-portfolio-/ (see `.github/workflows/pages.yml`).
+
+Pages only serves static files, so it can't run `server.js`. On the Pages copy
+the assistant is hidden. To turn it on there:
+
+1. Host this server somewhere that runs Node.js (for example Render), with
+   `GEMINI_API_KEY` and `ALLOWED_ORIGIN=https://hizar-devs.github.io` set.
+2. In `public/profile.json`, set `"chatApi"` to that server's address plus
+   `/api/chat`, for example `"https://your-app.onrender.com/api/chat"`.

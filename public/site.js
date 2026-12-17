@@ -81,7 +81,14 @@ viewer.addEventListener("click", (e) => {
 });
 
 // ---------- Portfolio ----------
+// Where the assistant lives. GitHub Pages can't run the server, so there the
+// chat is hidden unless profile.json names a hosted chat server ("chatApi").
+let CHAT_API = location.hostname.endsWith("github.io") ? "" : "/api/chat";
+
 function renderProfile(p) {
+  if (p.chatApi) CHAT_API = p.chatApi;
+  document.documentElement.classList.toggle("no-chat", !CHAT_API);
+
   document.querySelectorAll("[data-field]").forEach((node) => {
     const value = p[node.dataset.field];
     if (value) node.textContent = value;
@@ -100,7 +107,8 @@ function renderProfile(p) {
   document.getElementById("project-list").replaceChildren(
     ...(p.projects || []).map((proj) => {
       const links = [];
-      if (proj.live) links.push(iconLink(proj.live, "external", `Open ${proj.name}`));
+      const needsChat = proj.live && proj.live.includes("chat.html");
+      if (proj.live && (!needsChat || CHAT_API)) links.push(iconLink(proj.live, "external", `Open ${proj.name}`));
       if (proj.repo) links.push(iconLink(proj.repo, "github", `${proj.name} on GitHub`));
       return el("li", { class: "project" }, [
         el("span", { class: "project-year", text: proj.year }),
@@ -247,7 +255,7 @@ async function ask(question) {
   let reply = "";
 
   try {
-    const res = await fetch("/api/chat", {
+    const res = await fetch(CHAT_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: history }),
