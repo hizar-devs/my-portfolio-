@@ -27,7 +27,7 @@
     {
       "name": "GoldenSip Restaurant",
       "year": "2026",
-      "description": "A complete restaurant website for fast food, tea and coffee. Customers browse the menu, see each combo deal as a swinging 3D model, add items to the cart and send the order straight to the restaurant on WhatsApp. It also has order tracking, a birthday discount, table reservations and a PIN-protected manager dashboard.",
+      "description": "A complete restaurant website for fast food, tea and coffee. Six fast-food style combo deals each show their food as swinging 3D models. Customers add items to the cart and send the order straight to the restaurant on WhatsApp. It also has order tracking, a birthday discount, table reservations and a PIN-protected manager dashboard.",
       "stack": ["HTML", "CSS", "JavaScript", "three.js"],
       "image": "img/project-goldensip.jpg",
       "repo": "https://github.com/hizar-devs/goldensip-restaurant",
