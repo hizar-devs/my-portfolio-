@@ -25,6 +25,15 @@
 
   "projects": [
     {
+      "name": "LOLIFY",
+      "year": "2026",
+      "description": "An AI comedy website that turns a name, a photo or a voice clip into playful, shareable reactions. It writes fake job titles, personality profiles and roasts at three spice levels, judges photos by their lighting and colors, reviews voice recordings with a live waveform, runs name-vs-name battles and a personality quiz, and includes a meme generator. Every result can be copied, shared or downloaded, and jokes never touch anyone's appearance or identity.",
+      "stack": ["React", "Vite", "Tailwind CSS", "JavaScript", "Web Audio API"],
+      "image": "img/project-lolify.jpg",
+      "repo": "https://github.com/hizar-devs/lolify",
+      "live": "https://hizar-devs.github.io/lolify/"
+    },
+    {
       "name": "Relative Grading System",
       "year": "2026",
       "description": "A result sheet for a software engineering class of 50 students across six subjects. Teachers enter assignment, mid and final marks, press Enter to move to the next student, and each student is graded against the class average (z-score) with an instant pass or fail. It shows class statistics, a grade distribution chart and an overall result with GPA.",
