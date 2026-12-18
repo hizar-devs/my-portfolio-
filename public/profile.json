@@ -36,7 +36,7 @@
     {
       "name": "GoldenSip Restaurant",
       "year": "2026",
-      "description": "A complete restaurant website for fast food, tea and coffee. Thirteen combo deals each show their food as swinging 3D models, from pizza, zinger and wings boxes to chai with cake. Customers add items to the cart and send the order straight to the restaurant on WhatsApp. It also has a daily Spin & Win prize wheel, tea-time cakes with drink pairings, an ice cream parlour, order tracking, a birthday discount, table reservations and a PIN-protected manager dashboard.",
+      "description": "A complete restaurant website for fast food, tea and coffee. Thirteen combo deals each show their food as swinging 3D models, from pizza, zinger and wings boxes to chai with cake. Customers add items to the cart and send the order straight to the restaurant on WhatsApp. Before paying, customers can spin a daily Spin & Win prize wheel. It also has tea-time cakes with drink pairings, an ice cream parlour, order tracking, a birthday discount, table reservations and a PIN-protected manager dashboard.",
       "stack": ["HTML", "CSS", "JavaScript", "three.js"],
       "image": "img/project-goldensip.jpg",
       "repo": "https://github.com/hizar-devs/goldensip-restaurant",
