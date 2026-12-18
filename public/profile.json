@@ -25,6 +25,15 @@
 
   "projects": [
     {
+      "name": "Relative Grading System",
+      "year": "2026",
+      "description": "A result sheet for a software engineering class of 50 students across six subjects. Teachers enter assignment, mid and final marks, press Enter to move to the next student, and each student is graded against the class average (z-score) with an instant pass or fail. It shows class statistics, a grade distribution chart and an overall result with GPA.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "image": "img/project-grading.jpg",
+      "repo": "https://github.com/hizar-devs/relative-grading-system",
+      "live": "https://hizar-devs.github.io/relative-grading-system/"
+    },
+    {
       "name": "GoldenSip Restaurant",
       "year": "2026",
       "description": "A complete restaurant website for fast food, tea and coffee. Eight combo deals each show their food as swinging 3D models, from burger meals to chai with cake. Customers add items to the cart and send the order straight to the restaurant on WhatsApp. It also has tea-time cakes with drink pairings, order tracking, a birthday discount, table reservations and a PIN-protected manager dashboard.",
