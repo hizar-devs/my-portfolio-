@@ -41,7 +41,6 @@
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
     <symbol id="i-users"viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   </svg>
 
@@ -57,7 +56,7 @@
         <a href="#achievements">Achievements</a>
         <a href="#events">Events</a>
         <a href="#skills" data-nav="skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
       </nav>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
         <svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -68,11 +67,11 @@
         <span>Ask my assistant</span>
       </button>
       <button class="menu-toggle" type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
-        <svg class="ic open" aria-hidden="true"><use href="#i-menu"/></svg>
-        <svg class="ic close" aria-hidden="true"><use href="#i-x"/></svg>
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </header>
+  <div class="menu-scrim" aria-hidden="true"></div>
 
   <main id="main">
     <!-- Hero -->
@@ -126,7 +125,7 @@
           <canvas id="sword-canvas"></canvas>
           <p class="sword-fallback">Your browser can't show the 3D sword.</p>
         </div>
-        <p class="sword-hint">Drag to turn it. Click it for a flourish.</p>
+        <p class="sword-hint"><span class="hint-mouse">Drag to turn it. Click it for a flourish.</span><span class="hint-touch">Swipe sideways to turn it. Tap it for a flourish.</span></p>
       </div>
     </section>
 

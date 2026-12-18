@@ -29,15 +29,17 @@ const topbar = document.querySelector(".topbar");
 const menuToggle = document.getElementById("menu-toggle");
 const siteNav = document.getElementById("site-nav");
 
-function setMenu(open, { focusButton = false } = {}) {
+function setMenu(open, { focusFirst = false, focusButton = false } = {}) {
   topbar.classList.toggle("is-open", open);
+  document.documentElement.classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  if (open) siteNav.querySelector("a:not([hidden])")?.focus();
-  else if (focusButton) menuToggle.focus();
+  if (open && focusFirst) siteNav.querySelector("a:not([hidden])")?.focus();
+  else if (!open && focusButton) menuToggle.focus();
 }
-menuToggle.addEventListener("click", () => {
-  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+menuToggle.addEventListener("click", (e) => {
+  // e.detail is 0 when the button was pressed from the keyboard
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true", { focusFirst: e.detail === 0 });
 });
 siteNav.addEventListener("click", (e) => {
   if (e.target.closest("a")) setMenu(false);

@@ -198,7 +198,9 @@ function init() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-    const fitWidth = (swordLength * 0.58) / (Math.tan(halfFov) * camera.aspect);
+    // Leave more air around the sword on narrow screens
+    const margin = w < 600 ? 0.72 : 0.58;
+    const fitWidth = (swordLength * margin) / (Math.tan(halfFov) * camera.aspect);
     camera.position.set(0, 0.15, Math.max(5.2, fitWidth));
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
@@ -216,19 +218,26 @@ function init() {
     flourishStart: -1, flourishFrom: 0,
   };
 
+  // On touch screens a vertical swipe must scroll the page, so touch only
+  // turns the sword sideways and never captures the pointer.
   stage.addEventListener("pointerdown", (e) => {
     state.dragging = true;
+    state.touch = e.pointerType !== "mouse";
     state.lastX = e.clientX;
     state.lastY = e.clientY;
     state.moved = 0;
     state.vYaw = state.vRoll = 0;
-    stage.setPointerCapture(e.pointerId);
-    stage.classList.add("is-dragging");
+    if (!state.touch) {
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add("is-dragging");
+    }
   });
   stage.addEventListener("pointermove", (e) => {
     const rect = stage.getBoundingClientRect();
-    state.targetPitch = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
-    state.pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    if (e.pointerType === "mouse") {
+      state.targetPitch = ((e.clientY - rect.top) / rect.height - 0.5) * 0.35;
+      state.pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    }
     if (!state.dragging) return;
     const dx = e.clientX - state.lastX;
     const dy = e.clientY - state.lastY;
@@ -236,7 +245,7 @@ function init() {
     state.lastY = e.clientY;
     state.moved += Math.abs(dx) + Math.abs(dy);
     state.vYaw = dx * 0.008;
-    state.vRoll = dy * 0.012;
+    state.vRoll = state.touch ? 0 : dy * 0.012;
     state.yaw += state.vYaw;
     state.roll += state.vRoll;
     state.lastInput = performance.now();
