@@ -27,9 +27,10 @@
     {
       "name": "LabFlow",
       "year": "2026",
-      "description": "A laboratory and clinical workflow system that takes a test from request to the doctor's inbox. Reception registers patients and orders tests, the lab types or uploads results, and the system flags every value, suggests likely problems such as anemia or diabetes, and forwards the report straight to the ordering doctor. It has separate logins for reception, lab, doctors and admin, hashed passwords with forced first-login changes, login lockout and an audit log of every report opened.",
+      "description": "A laboratory and clinical workflow system that takes a test from request to the doctor's inbox. Reception registers patients and orders tests, the lab types or uploads results, and the system flags every value, suggests likely problems such as anemia or diabetes, and forwards the report straight to the ordering doctor. It has separate logins for reception, lab, doctors and admin, hashed passwords with forced first-login changes, login lockout and an audit log of every report opened. Note: the live demo runs in your browser with sample patients, and nothing you enter is saved on a server because no database is hosted for it. When LabFlow is installed for a clinic or lab, it creates its own private database on that computer or server.",
       "stack": ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
-      "repo": "https://github.com/hizar-devs/labflow"
+      "repo": "https://github.com/hizar-devs/labflow",
+      "live": "https://hizar-devs.github.io/labflow/"
     },
     {
       "name": "Wavely Messenger",
