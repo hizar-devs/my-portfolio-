@@ -148,6 +148,9 @@ function renderProfile(p) {
           el("p", { text: proj.description }),
           el("ul", { class: "stack", "aria-label": "Built with" }, (proj.stack || []).map((s) => el("li", { text: s }))),
           proj.image ? viewButton(proj.image, `Screenshot of ${proj.name}`, proj.name, "project-shot") : null,
+          proj.images && proj.images.length
+            ? el("div", { class: "project-gallery" }, proj.images.map((im) => viewButton(im.src, im.caption, `${proj.name}: ${im.caption}`, "project-thumb")))
+            : null,
         ]),
         el("div", { class: "project-links" }, links),
       ]);

@@ -29,6 +29,15 @@
       "year": "2026",
       "description": "A laboratory and clinical workflow system that takes a test from request to the doctor's inbox. Reception registers patients and orders tests, the lab types or uploads results, and the system flags every value, suggests likely problems such as anemia or diabetes, and forwards the report straight to the ordering doctor. It has separate logins for reception, lab, doctors and admin, hashed passwords with forced first-login changes, login lockout and an audit log of every report opened. Note: the live demo runs in your browser with sample patients, and nothing you enter is saved on a server because no database is hosted for it. When LabFlow is installed for a clinic or lab, it creates its own private database on that computer or server.",
       "stack": ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
+      "image": "img/project-labflow.jpg",
+      "images": [
+        { "src": "img/labflow-login.jpg", "caption": "Sign in, with one-click demo accounts" },
+        { "src": "img/labflow-reception.jpg", "caption": "Reception: register a patient and order tests" },
+        { "src": "img/labflow-lab.jpg", "caption": "Lab: upload or paste results" },
+        { "src": "img/labflow-doctor-report.jpg", "caption": "Doctor: report with automatic interpretation" },
+        { "src": "img/labflow-urgent.jpg", "caption": "Critical value flagged as urgent" },
+        { "src": "img/labflow-audit.jpg", "caption": "Admin: audit log of every action" }
+      ],
       "repo": "https://github.com/hizar-devs/labflow",
       "live": "https://hizar-devs.github.io/labflow/"
     },
