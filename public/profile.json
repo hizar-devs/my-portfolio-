@@ -25,6 +25,21 @@
 
   "projects": [
     {
+      "name": "Wavely Messenger",
+      "year": "2026",
+      "description": "A WhatsApp-style messenger built from scratch with no frameworks. It has chats with read ticks, replies and reactions, recorded voice messages with a live waveform and playback speed, voice typing in English, Urdu, Hindi and more, voice and video call screens using the real webcam, photo and document sharing, status stories, and groups. A lock screen with a PBKDF2-hashed admin password and an admin panel for user management, announcements, an audit log and backups protect it. It is a front-end demo: data stays in the browser and sample contacts reply automatically.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web Audio API",
+        "Web Crypto API"
+      ],
+      "image": "img/project-wavely.jpg",
+      "repo": "https://github.com/hizar-devs/wavely-messenger",
+      "live": "https://hizar-devs.github.io/wavely-messenger/"
+    },
+    {
       "name": "LOLIFY",
       "year": "2026",
       "description": "An AI comedy website that turns a name, a photo or a voice clip into playful, shareable reactions. It writes fake job titles, personality profiles and roasts at three spice levels, judges photos by their lighting and colors, reviews voice recordings with a live waveform, runs name-vs-name battles and a personality quiz, and includes a meme generator. Every result can be copied, shared or downloaded, and jokes never touch anyone's appearance or identity.",
