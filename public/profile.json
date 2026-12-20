@@ -25,6 +25,13 @@
 
   "projects": [
     {
+      "name": "LabFlow",
+      "year": "2026",
+      "description": "A laboratory and clinical workflow system that takes a test from request to the doctor's inbox. Reception registers patients and orders tests, the lab types or uploads results, and the system flags every value, suggests likely problems such as anemia or diabetes, and forwards the report straight to the ordering doctor. It has separate logins for reception, lab, doctors and admin, hashed passwords with forced first-login changes, login lockout and an audit log of every report opened.",
+      "stack": ["Node.js", "SQLite", "JavaScript", "HTML", "CSS"],
+      "repo": "https://github.com/hizar-devs/labflow"
+    },
+    {
       "name": "Wavely Messenger",
       "year": "2026",
       "description": "A WhatsApp-style messenger built from scratch with no frameworks. It has chats with read ticks, replies and reactions, recorded voice messages with a live waveform and playback speed, voice typing in English, Urdu, Hindi and more, voice and video call screens using the real webcam, photo and document sharing, status stories, and groups. A lock screen with a PBKDF2-hashed admin password and an admin panel for user management, announcements, an audit log and backups protect it. It is a front-end demo: data stays in the browser and sample contacts reply automatically.",
