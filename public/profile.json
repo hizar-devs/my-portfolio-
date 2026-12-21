@@ -27,7 +27,7 @@
     {
       "name": "CivicConnect",
       "year": "2026",
-      "description": "A community complaint management system. Citizens report neighbourhood problems with a photo and get a tracking ID, administrators search, assign and resolve them, and staff update progress with notes and completion evidence. It has role-based access enforced on the server, Argon2 password hashing, server-side sessions with CSRF protection, rate limiting, safe image uploads, in-app notifications, analytics with CSV export, citizen feedback and an audit log. The backend has 50 automated tests. Note: it needs a Flask server and a database, so it is not hosted live. It runs locally and the setup steps are in the repository README.",
+      "description": "A community complaint management system. Citizens report neighbourhood problems with a photo and get a tracking ID, administrators search, assign and resolve them, and staff update progress with notes and completion evidence. It has role-based access enforced on the server, Argon2 password hashing, server-side sessions with CSRF protection, rate limiting, safe image uploads, in-app notifications, analytics with CSV export, citizen feedback and an audit log. The backend has 50 automated tests. Note: the live demo runs in your browser with sample complaints, and nothing you enter is saved on a server because no database is hosted for it. Pick Citizen, Staff or Administrator on the login page to explore. The real Flask and database version runs locally and the setup steps are in the repository README.",
       "stack": [
         "Python",
         "Flask",
@@ -37,7 +37,8 @@
         "Tailwind CSS"
       ],
       "image": "img/project-civicconnect.jpg",
-      "repo": "https://github.com/hizar-devs/civicconnect"
+      "repo": "https://github.com/hizar-devs/civicconnect",
+      "live": "https://hizar-devs.github.io/civicconnect/"
     },
     {
       "name": "LabFlow",
