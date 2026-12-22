@@ -127,6 +127,50 @@
       "live": "https://hizar-devs.github.io/hostel-wifi/"
     },
     {
+      "name": "ShopPilot",
+      "year": "2026",
+      "description": "A business and inventory management platform for small shops, supermarkets and distributors, built so many independent businesses can share one system without ever seeing each other's data. It has a point of sale with barcode input, tax, discounts, change, credit sales and printable receipts; refunds that restock items; stock with a full movement history and low-stock alerts; purchase orders and supplier payments; customers, suppliers and employees; and financial reports that keep revenue, gross profit and net profit separate, all calculated with exact decimal maths. Five roles (platform admin, owner, manager, cashier, inventory manager) are enforced on the server. The backend is Flask on PostgreSQL with Argon2id passwords, CSRF protection, account lockout, an audit log, tenant isolation checked by tests, 81 backend tests and browser tests that run in CI against a real PostgreSQL database. Note: the live demo runs in your browser with sample data, and nothing you enter is saved on a server because no database is hosted for it. Card and bank payments are recorded by staff; there is no payment processor.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "Flask",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "image": "img/project-shoppilot.png",
+      "images": [
+        {
+          "src": "img/shoppilot-login.png",
+          "caption": "Sign in, with one-click demo roles"
+        },
+        {
+          "src": "img/project-shoppilot.png",
+          "caption": "Dashboard built from real records"
+        },
+        {
+          "src": "img/shoppilot-pos.png",
+          "caption": "Point of sale with barcode input"
+        },
+        {
+          "src": "img/shoppilot-products.png",
+          "caption": "Products with search, filters and stock"
+        },
+        {
+          "src": "img/shoppilot-inventory.png",
+          "caption": "Inventory and low-stock alerts"
+        },
+        {
+          "src": "img/shoppilot-reports.png",
+          "caption": "Revenue, gross profit and net profit, kept separate"
+        }
+      ],
+      "repo": "https://github.com/hizar-devs/shoppilot",
+      "live": "https://hizar-devs.github.io/shoppilot/"
+    },
+    {
       "name": "Portfolio website",
       "year": "2026",
       "description": "This site. A blueprint-themed portfolio with light and dark modes, rendered from a single profile file that also feeds the built-in assistant.",
