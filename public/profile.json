@@ -111,11 +111,20 @@
     {
       "name": "HostelNet",
       "year": "2026",
-      "description": "A smart Wi-Fi admin dashboard for hostels. Staff manage students, rooms, Wi-Fi accounts and access points, monitor the network and view reports. Shown here in demo mode with simulated data.",
-      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "SQLite"],
+      "description": "A hostel management and Wi-Fi platform with separate Admin, Warden and Student sign-ins. Staff manage students, 3- and 4-seater rooms and room allocations, Wi-Fi accounts and access points, fee records (no card data is ever stored), complaints with a status timeline, announcements and notifications, and see a dashboard built from real database records. Students have their own portal to view their room and Wi-Fi, payment status, raise complaints and read notices. The backend is a Flask REST API on PostgreSQL with hashed passwords, role-based access, CSRF protection, login lockout, an audit log, database migrations and 116 automated tests. Note: the live demo runs in your browser with sample data, and nothing you enter is saved on a server because no database is hosted for it. There is no real router integration yet: the design is integration-ready, and the app does not pretend to control bandwidth.",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Python", "Flask", "PostgreSQL"],
       "image": "img/project-hostelnet.jpg",
-      "repo": "",
-      "live": ""
+      "images": [
+        { "src": "img/hostelnet-login.jpg", "caption": "Sign in as Warden/Admin or Student, with one-click demo accounts" },
+        { "src": "img/hostelnet-students.jpg", "caption": "Students: search, filter and manage" },
+        { "src": "img/hostelnet-rooms.jpg", "caption": "Rooms: 3- and 4-seater occupancy" },
+        { "src": "img/hostelnet-fees.jpg", "caption": "Fees: record payments and track dues" },
+        { "src": "img/hostelnet-accounts.jpg", "caption": "Wi-Fi accounts" },
+        { "src": "img/hostelnet-complaint.jpg", "caption": "Complaints with a status timeline" },
+        { "src": "img/hostelnet-portal.jpg", "caption": "Student portal" }
+      ],
+      "repo": "https://github.com/hizar-devs/hostel-wifi",
+      "live": "https://hizar-devs.github.io/hostel-wifi/"
     },
     {
       "name": "Portfolio website",
